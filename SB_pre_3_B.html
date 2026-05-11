@@ -1,0 +1,133 @@
+create a folder
+
+then open terminal into the folder and run following commends
+
+1) npm install node
+
+2) npm init -y    
+
+3) npm install express mongoose nodemon
+
+
+then create "server.js" and "model.js" files
+
+and copy-paste
+
+                              //server.js
+
+
+const express = require('express');
+const app = express();
+const User = require('./model');
+
+app.use(express.json());
+
+app.get('/', (req, res) => {
+    res.send("API is working");
+});
+
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
+});
+const mongoose = require('mongoose');
+
+mongoose.connect('mongodb://127.0.0.1:27017/supriya_bharsawade')
+.then(() => console.log("MongoDB connected"))
+.catch(err => console.log(err));
+ 
+
+ (ya madhe supriya_bharsawade jithe naav aahe tyamadhe je tumhi mongodb madhe add new connection kartana je name dil aahe tech name ithe dyyach mhnje mongoDB connect honar aani data mongoDB madhe disnar)
+
+app.post('/add', async (req, res) => {
+    const data = new User(req.body);
+    const result = await data.save();
+    res.send(result);
+});
+
+app.get('/get', async (req, res) => {
+    const data = await User.find();
+    res.send(data);
+});
+
+app.put('/update/:id', async (req, res) => {
+    const data = await User.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    res.send(data);
+});
+
+app.delete('/delete/:id', async (req, res) => {
+    const data = await User.findByIdAndDelete(req.params.id);
+    res.send(data);
+});
+
+                                    /// model.js
+
+const mongoose = require('mongoose');
+
+const userSchema = new mongoose.Schema({
+    name: String,
+    age: Number,
+    city: String
+});
+
+module.exports = mongoose.model('User', userSchema);
+
+
+(aata mongoDB compass open karayacha 
+new add connection madhe jayach
+name dyaych aani save and connect karaych
+server.js madhal mongoDb ch naav aani mongodb madhe donhi same pahije)
+
+
+/// run following commends one bye one
+
+1) npm install nodemon
+
+2) npx nodemon server.js
+
+
+
+
+
+aata ek extention install karaych aahe 
+tyasathi extention madhe jaun "Thunder client" ha extention install karaycha
+
+nanter bajula icon disel tyamadhe click karun  "New Request" madhe jaych 
+
+aani tithe create,read,update and delete he operation perform karayche
+
+1) for create
+    1)Get chya thikani Post select karaych
+    2) link madhe http:localhost//3000/add   takaych 
+    khali body varti click karun 
+    {
+        "name":"student",
+        "age":23,
+        "city":"pune"
+    }
+    he paste karaych
+    aani nanter send varti click karaych
+    mg response varti data disnar
+{aani nanter mongodb restart karaycha tihte name varti jaun user madhe data disel}
+
+
+2) for read
+   1) Get select karaych
+   2)link madhe http:localhost//3000/get 
+
+   and send
+
+3) for update
+   1) put select karaych
+   2) link madhe http:localhost//3000/update/id
+   (jya datala update karaych aahe tya data chi id paste karaychi is chya thikani) 
+   nanter send and update
+
+4) for delete
+   1) delete select karaych
+   2)link madhe http:localhost//3000/delete/id
+   (jya datala delete karaych aahe tya data chi is paste karaychi)
+   nanter send
+
+
+
+

@@ -1,0 +1,83 @@
+create a folder
+
+create 3 file
+1)index.html
+2)style.css
+3)server.js
+
+then copy-paste 
+
+                                   ///    1)index.html
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Static Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Welcome to My Website</h1>
+    <p>This is a static website using Node.js</p>
+
+</body>
+</html>
+
+                                                 
+
+                                         ///style.css
+
+
+body {
+    background-color: lightblue;
+    text-align: center;
+    font-family: Arial;
+}
+
+h1 {
+    color: darkblue;
+}
+
+
+                                       /// 3) server.js
+
+
+const http = require('http');
+const fs = require('fs');
+
+const server = http.createServer((req, res) => {
+
+    if (req.url === '/') {
+        fs.readFile('index.html', (err, data) => {
+            res.writeHead(200, { 'Content-Type': 'text/html' });
+            res.write(data);
+            res.end();
+        });
+    }
+
+    else if (req.url === '/style.css') {
+        fs.readFile('style.css', (err, data) => {
+            res.writeHead(200, { 'Content-Type': 'text/css' });
+            res.write(data);
+            res.end();
+        });
+    }
+
+});
+
+server.listen(3000, () => {
+    console.log('Server running on http://localhost:3000');
+});
+
+
+
+
+then
+run these commends one by one
+
+1) npm install node
+
+2) node server.js
+
+and then open http://localhost:3000 on browser

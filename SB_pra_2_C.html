@@ -1,0 +1,186 @@
+run following commend on terminal one by one
+
+1) npm install -g @angular/cli
+2) ng new user-app 
+3) cd user-app
+4)ng serve
+
+then create folders using following commends
+
+5) ng generate component register
+6) ng generate component login
+7) ng generate component profile
+
+(nanter user-app madhe jaun src madhe app folder madhe login register and profile file tyar hote 
+tithe code copy karayche)
+
+(total 9 file madhe 9 code copy karayche )
+
+1)       register.html 
+
+<h2>Register</h2>
+
+<input type="text" placeholder="Name" [(ngModel)]="name"><br><br>
+<input type="email" placeholder="Email" [(ngModel)]="email"><br><br>
+<input type="password" placeholder="Password" [(ngModel)]="password"><br><br>
+
+<button (click)="register()">Register</button>
+
+<p>Already user? <a routerLink="/login">Login</a></p>
+
+
+2)                   register.ts
+
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+
+@Component({
+  selector: 'app-register',
+  standalone: true,
+  imports: [FormsModule, RouterLink],
+  templateUrl: './register.html',
+  styleUrl: './register.css'
+})
+export class RegisterComponent {
+  name = '';
+  email = '';
+  password = '';
+
+  constructor(private router: Router) {}
+
+  register() {
+    const user = {
+      name: this.name,
+      email: this.email,
+      password: this.password
+    };
+
+    localStorage.setItem('user', JSON.stringify(user));
+
+    alert("Registered Successfully");
+    this.router.navigate(['/login']);
+  }
+}
+
+3)            login.html 
+
+<h2>Login</h2>
+
+<input type="email" placeholder="Email" [(ngModel)]="email"><br><br>
+<input type="password" placeholder="Password" [(ngModel)]="password"><br><br>
+
+<button (click)="login()">Login</button>
+
+4)      login.ts 
+
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-login',
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './login.html',
+  styleUrl: './login.css'
+})
+export class LoginComponent {
+  email = '';
+  password = '';
+
+  constructor(private router: Router) {}
+
+  login() {
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+    if (this.email === user.email && this.password === user.password) {
+      alert("Login Successful");
+      this.router.navigate(['/profile']);
+    } else {
+      alert("Invalid Credentials");
+    }
+  }
+}
+
+5)        profile.html 
+
+<h2>User Profile</h2>
+
+<p><b>Name:</b> {{user.name}}</p>
+<p><b>Email:</b> {{user.email}}</p>
+
+
+6)     profile.ts 
+
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-profile',
+  standalone: true,
+  templateUrl: './profile.html',
+  styleUrl: './profile.css'
+})
+export class ProfileComponent implements OnInit {
+
+  user: any = {};
+
+  ngOnInit() {
+    this.user = JSON.parse(localStorage.getItem('user') || '{}');
+  }
+}
+
+
+7)         app.config.ts 
+
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideRouter } from '@angular/router';
+
+import { routes } from './app.routes';
+import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes), provideClientHydration(withEventReplay())
+  ]
+};
+
+
+
+8)             app.routes.ts 
+
+import { Routes } from '@angular/router';
+import { RegisterComponent } from './register/register';
+import { LoginComponent } from './login/login';
+import { ProfileComponent } from './profile/profile';
+
+export const routes: Routes = [
+  { path: '', component: RegisterComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'profile', component: ProfileComponent }
+];
+
+9)            app.ts 
+
+import { Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet, FormsModule],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected readonly title = signal('user-app');
+}
+
+
+
+
+then run commend on terminal
+
+npm start
